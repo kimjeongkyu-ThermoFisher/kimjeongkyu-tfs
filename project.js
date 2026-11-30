@@ -11,8 +11,8 @@ const L = {
     gPrev: 'Previous image', gNext: 'Next image', prev: '← Previous project', next: 'Next project →', missing: 'Project not found.',
   },
 };
-let lang = 'ko';
-try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'ko'; } catch {}
+let lang = 'en';
+try { lang = localStorage.getItem('lang') === 'ko' ? 'ko' : 'en'; } catch {}
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pick = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o[lang] : o);

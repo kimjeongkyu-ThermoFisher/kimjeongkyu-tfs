@@ -82,8 +82,8 @@ const toggle = () => {
 };
 
 // language
-let lang = 'ko';
-try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'ko'; } catch {}
+let lang = 'en';
+try { lang = localStorage.getItem('lang') === 'ko' ? 'ko' : 'en'; } catch {}
 const tr = (k) => I18N[lang][k];
 const pick = (o) => o[lang];
 
