@@ -17,7 +17,8 @@ python3 -m venv .venv-pdf
 ## 2. PDF 생성
 
 ```bash
-.venv-pdf/bin/python scripts/build_portfolio_pdf.py
+.venv-pdf/bin/python scripts/build_portfolio_pdf.py ko   # assets/portfolio.pdf (국문)
+.venv-pdf/bin/python scripts/build_portfolio_pdf.py en   # assets/portfolio-en.pdf (영문)
 ```
 
 `assets/portfolio.pdf` 가 덮어써진다 (현재 8페이지, 5.5MB 안팎).

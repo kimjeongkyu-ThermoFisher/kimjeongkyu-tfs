@@ -9,11 +9,16 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "index.html").as_uri()
-OUT = ROOT / "assets" / "portfolio.pdf"
+import sys
+
+# 언어별 출력 파일. 인자로 ko 또는 en 을 준다 (기본 ko).
+LANG = sys.argv[1] if len(sys.argv) > 1 else "ko"
+OUT = ROOT / "assets" / ("portfolio-en.pdf" if LANG == "en" else "portfolio.pdf")
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page(viewport={"width": 1000, "height": 900})
+    page.add_init_script(f"try {{ localStorage.setItem('lang', '{LANG}'); }} catch (e) {{}}")
     page.goto(SRC)
     page.wait_for_timeout(2500)  # script.js 가 프로젝트/기술/이력을 그릴 시간
     # 접혀 있는 "프로젝트 상세"를 모두 펼친다 (headless 에서는 beforeprint 가 불안정)
